@@ -1,0 +1,64 @@
+:host {
+  display: block;
+  block-size: 100%;
+}
+
+.insight {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  block-size: 100%;
+  padding-block-end: 0.85rem;
+  border-block-end: 1px solid var(--line);
+  transition: border-color var(--dur-2) var(--ease);
+}
+
+.insight:hover {
+  border-block-end-color: var(--gold);
+}
+
+.insight__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.insight__date {
+  font-size: var(--fs-xs);
+  color: var(--muted-soft);
+}
+
+.insight__title {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.55;
+  color: var(--text-strong);
+  text-wrap: balance;
+  transition: color var(--dur-1) var(--ease);
+}
+
+.insight:hover .insight__title {
+  color: var(--accent);
+}
+
+.insight__excerpt {
+  font-size: var(--fs-sm);
+  line-height: 1.85;
+  color: var(--muted);
+  flex: 1;
+}
+
+.insight__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-block-start: 0.4rem;
+  font-size: var(--fs-xs);
+  color: var(--muted-soft);
+}
+
+.insight:hover .insight__foot {
+  color: var(--accent);
+}

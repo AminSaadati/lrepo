@@ -1,0 +1,107 @@
+@if (insight(); as insight) {
+  <section class="page-hero">
+    <div class="pattern-grid" aria-hidden="true"></div>
+    <div class="container page-hero__inner">
+      <nav class="breadcrumb" aria-label="مسیر صفحه">
+        <a routerLink="/">خانه</a>
+        <span class="breadcrumb__sep">/</span>
+        <a routerLink="/insights">مقالات</a>
+        <span class="breadcrumb__sep">/</span>
+        <span aria-current="page">{{ insight.category }}</span>
+      </nav>
+
+      <div class="meta">
+        <span class="pill pill--accent">{{ insight.category }}</span>
+        <span>{{ date() }}</span>
+        <span class="meta__dot" aria-hidden="true">·</span>
+        <span>{{ reading() }} دقیقه مطالعه</span>
+      </div>
+
+      <h1 class="page-hero__title">{{ insight.title }}</h1>
+      <p class="lead page-hero__lead">{{ insight.excerpt }}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container container--narrow">
+      <article class="article">
+        @for (block of insight.body; track $index) {
+          @switch (block.kind) {
+            @case ('paragraph') {
+              <p>{{ block.text }}</p>
+            }
+            @case ('heading') {
+              <h2 class="article__sub">{{ block.text }}</h2>
+            }
+            @case ('quote') {
+              <blockquote class="pull-quote">{{ block.text }}</blockquote>
+            }
+            @case ('list') {
+              <ul class="article__list">
+                @for (item of block.items; track item) {
+                  <li>{{ item }}</li>
+                }
+              </ul>
+            }
+          }
+        }
+      </article>
+
+      @if (author(); as author) {
+        <aside class="author" appReveal>
+          <span
+            [class]="'author__avatar monogram monogram--' + author.portraitTone"
+            aria-hidden="true"
+          >
+            {{ author.initials }}
+          </span>
+          <div class="author__body">
+            <p class="author__label">نویسنده</p>
+            <a class="author__name" [routerLink]="['/team', author.slug]">{{ author.fullName }}</a>
+            <p class="author__role">{{ author.role }}</p>
+          </div>
+          <a class="link-arrow author__link" [routerLink]="['/team', author.slug]">
+            پروفایل وکیل
+            <app-icon name="arrow" [size]="15" />
+          </a>
+        </aside>
+      }
+    </div>
+  </section>
+
+  @if (related().length) {
+    <section class="section band" appReveal>
+      <div class="container">
+        <div class="related-head">
+          <p class="eyebrow">ادامه مطالعه</p>
+          <h2>مقالات مرتبط</h2>
+        </div>
+
+        <div class="grid grid--3 grid--gap-lg">
+          @for (article of related(); track article.slug) {
+            <app-insight-card [insight]="article" />
+          }
+        </div>
+      </div>
+    </section>
+  }
+
+  <app-cta-band
+    title="این موضوع به پرونده شما مربوط است؟"
+    text="در جلسه ارزیابی، وضعیت پرونده خودتان بررسی می‌شود؛ نه به‌صورت کلی."
+    secondaryLabel="همه مقالات"
+    secondaryPath="/insights"
+  />
+} @else {
+  <section class="section missing">
+    <div class="container container--narrow">
+      <p class="eyebrow">صفحه پیدا نشد</p>
+      <h1 class="h2">این مقاله در آرشیو نیست</h1>
+      <p class="lead">ممکن است نشانی تغییر کرده باشد. فهرست کامل مقالات در دسترس است.</p>
+      <a class="btn btn--primary" routerLink="/insights">
+        بازگشت به مقالات
+        <app-icon name="arrow" [size]="16" />
+      </a>
+    </div>
+  </section>
+}

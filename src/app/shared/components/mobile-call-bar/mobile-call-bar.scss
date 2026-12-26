@@ -1,0 +1,44 @@
+:host {
+  display: contents;
+}
+
+.call-bar {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: calc(var(--z-header) - 1);
+  display: none;
+  gap: 0.5rem;
+  padding: 0.6rem 0.75rem calc(0.6rem + env(safe-area-inset-bottom));
+  background: rgba(246, 242, 233, 0.94);
+  backdrop-filter: blur(12px);
+  border-block-start: 1px solid var(--line);
+}
+
+.call-bar__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  flex: 1;
+  padding: 0.7rem 0.75rem;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  border-radius: var(--radius-xs);
+}
+
+.call-bar__action--call {
+  color: var(--text-strong);
+  border: 1px solid var(--line-strong);
+}
+
+.call-bar__action--primary {
+  color: #fffdf8;
+  background: var(--accent);
+}
+
+@media (max-width: 767px) {
+  .call-bar {
+    display: flex;
+  }
+}

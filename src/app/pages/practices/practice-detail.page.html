@@ -1,0 +1,121 @@
+@if (practice(); as practice) {
+  <section class="page-hero">
+    <div class="pattern-grid" aria-hidden="true"></div>
+    <div class="container page-hero__inner">
+      <nav class="breadcrumb" aria-label="مسیر صفحه">
+        <a routerLink="/">خانه</a>
+        <span class="breadcrumb__sep">/</span>
+        <a routerLink="/practices">حوزه‌های فعالیت</a>
+        <span class="breadcrumb__sep">/</span>
+        <span aria-current="page">{{ practice.title }}</span>
+      </nav>
+
+      <h1 class="page-hero__title">{{ practice.title }}</h1>
+      <p class="lead page-hero__lead">{{ practice.outcome }}</p>
+
+      <div class="hero-actions">
+        <a class="btn btn--primary" routerLink="/contact">
+          درخواست مشاوره
+          <app-icon name="arrow" [size]="16" />
+        </a>
+        <span class="price-tag">{{ practice.startingPrice }}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split split--start">
+      <div class="prose" appReveal>
+        @for (paragraph of practice.description; track $index) {
+          <p>{{ paragraph }}</p>
+        }
+      </div>
+
+      <aside class="scope surface surface--pad" appReveal [appRevealDelay]="120">
+        <h2 class="scope__title">این حوزه شامل چه کارهایی است؟</h2>
+        <ul class="scope__list">
+          @for (item of practice.scope; track item) {
+            <li>
+              <span class="scope__check" aria-hidden="true">
+                <app-icon name="check" [size]="13" />
+              </span>
+              <span>{{ item }}</span>
+            </li>
+          }
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="container">
+      <div class="steps-head">
+        <p class="eyebrow">مسیر کار</p>
+        <h2>از اولین تماس تا نتیجه</h2>
+      </div>
+
+      <ol class="steps">
+        @for (step of practice.process; track step.order; let i = $index) {
+          <li class="steps__item" appReveal [appRevealDelay]="i * 60">
+            <span class="numeral">{{ step.order }}</span>
+            <h3 class="steps__title">{{ step.title }}</h3>
+            <p class="steps__text">{{ step.text }}</p>
+          </li>
+        }
+      </ol>
+    </div>
+  </section>
+
+  @if (attorneys().length) {
+    <section class="section" appReveal>
+      <div class="container">
+        <div class="steps-head">
+          <p class="eyebrow">وکیل مسئول</p>
+          <h2>این پرونده‌ها را چه کسی پیش می‌برد؟</h2>
+        </div>
+
+        <div class="grid grid--2 grid--gap-lg attorneys">
+          @for (attorney of attorneys(); track attorney.slug) {
+            <app-attorney-card [attorney]="attorney" />
+          }
+        </div>
+      </div>
+    </section>
+  }
+
+  <section class="section band">
+    <div class="container split split--start">
+      <div class="faq-aside">
+        <p class="eyebrow">پرسش‌های متداول</p>
+        <h2>پرسش‌هایی از همین حوزه</h2>
+        <a class="link-arrow" routerLink="/contact">
+          پرسیدن پرسش دیگر
+          <app-icon name="arrow" [size]="15" />
+        </a>
+      </div>
+
+      <app-faq-accordion [items]="practice.faqs" />
+    </div>
+  </section>
+
+  <app-cta-band
+    [title]="'پرونده‌ای در حوزه ' + practice.title + ' دارید؟'"
+    text="در جلسه ارزیابی، وضعیت پرونده و گزینه‌های پیش رو بررسی می‌شود."
+    secondaryLabel="همه حوزه‌ها"
+    secondaryPath="/practices"
+  />
+} @else {
+  <section class="section missing">
+    <div class="container container--narrow">
+      <p class="eyebrow">صفحه پیدا نشد</p>
+      <h1 class="h2">این حوزه فعالیت وجود ندارد</h1>
+      <p class="lead">
+        ممکن است نشانی را اشتباه وارد کرده باشید. فهرست کامل حوزه‌های فعالیت در دسترس است.
+      </p>
+      <a class="btn btn--primary" routerLink="/practices">
+        بازگشت به حوزه‌های فعالیت
+        <app-icon name="arrow" [size]="16" />
+      </a>
+    </div>
+  </section>
+}

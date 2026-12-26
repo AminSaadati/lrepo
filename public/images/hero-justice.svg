@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-label="مجسمه عدالت">
+  <title>مجسمه عدالت</title>
+  <defs>
+    <linearGradient id="stone" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#f4eee4" />
+      <stop offset="0.45" stop-color="#ddd5c7" />
+      <stop offset="1" stop-color="#a89f91" />
+    </linearGradient>
+
+    <linearGradient id="stoneShade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6f685e" stop-opacity="0.4" />
+      <stop offset="0.42" stop-color="#6f685e" stop-opacity="0.08" />
+      <stop offset="0.75" stop-color="#ffffff" stop-opacity="0.14" />
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#eceae5" />
+      <stop offset="0.5" stop-color="#c3c6c4" />
+      <stop offset="1" stop-color="#8d9290" />
+    </linearGradient>
+
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="0.7">
+      <stop offset="0" stop-color="#c8a86f" stop-opacity="0.95" />
+      <stop offset="0.5" stop-color="#c8a86f" stop-opacity="0.12" />
+      <stop offset="1" stop-color="#c8a86f" stop-opacity="0" />
+    </linearGradient>
+
+    <radialGradient id="halo" cx="0.5" cy="0.4" r="0.55">
+      <stop offset="0" stop-color="#c8a86f" stop-opacity="0.2" />
+      <stop offset="1" stop-color="#c8a86f" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <ellipse cx="200" cy="205" rx="188" ry="206" fill="url(#halo)" />
+
+  <!-- Two-step plinth -->
+  <path d="M96 424 H304 L313 445 H87 Z" fill="url(#stone)" />
+  <path d="M313 445 H87 L96 424 H304 Z" fill="url(#stoneShade)" fill-opacity="0.55" />
+  <path d="M83 445 H317 L327 468 H73 Z" fill="url(#stone)" />
+  <path d="M327 468 H73 L83 445 H317 Z" fill="url(#stoneShade)" fill-opacity="0.45" />
+  <ellipse cx="200" cy="474" rx="142" ry="10" fill="#000" fill-opacity="0.38" />
+
+  <!-- Robe -->
+  <path
+    d="M200 104 C176 106 152 116 143 138 C132 165 122 240 114 318 C109 372 105 406 102 424 L298 424 C295 406 291 372 286 318 C278 240 268 165 257 138 C248 116 224 106 200 104 Z"
+    fill="url(#stone)"
+  />
+  <path
+    d="M200 104 C176 106 152 116 143 138 C132 165 122 240 114 318 C109 372 105 406 102 424 L298 424 C295 406 291 372 286 318 C278 240 268 165 257 138 C248 116 224 106 200 104 Z"
+    fill="url(#stoneShade)"
+  />
+
+  <!-- Drapery -->
+  <g stroke="#7c7568" stroke-opacity="0.34" stroke-width="1.2" fill="none" stroke-linecap="round">
+    <path d="M170 150 C160 230 154 330 148 420" />
+    <path d="M188 140 C182 230 180 330 178 420" />
+    <path d="M212 140 C218 230 222 330 226 420" />
+    <path d="M234 152 C246 232 252 330 258 420" />
+  </g>
+
+  <!-- Belt / sash -->
+  <path
+    d="M148 196 Q200 208 252 196"
+    stroke="#7c7568"
+    stroke-opacity="0.45"
+    stroke-width="1.6"
+    fill="none"
+    stroke-linecap="round"
+  />
+  <path d="M104 424 H296" stroke="#7c7568" stroke-opacity="0.3" stroke-width="1.1" />
+
+  <!-- Neck, head, hair -->
+  <path d="M193 94 V 108 M207 94 V 108" stroke="#7c7568" stroke-opacity="0.4" stroke-width="1.3" />
+  <ellipse cx="200" cy="70" rx="22" ry="26" fill="url(#stone)" />
+  <path d="M178 66 Q200 46 222 66 Q222 52 200 46 Q178 52 178 66 Z" fill="#b6ae9f" />
+  <ellipse cx="177" cy="76" rx="6" ry="9" fill="#b6ae9f" />
+  <ellipse cx="223" cy="76" rx="6" ry="9" fill="#b6ae9f" />
+
+  <!-- Blindfold with side knot -->
+  <path d="M178 68 Q200 61 222 68 L222 79 Q200 86 178 79 Z" fill="#a89f91" />
+  <path d="M178 73 H222" stroke="#6f685e" stroke-opacity="0.5" stroke-width="1.1" />
+  <path d="M222 74 L232 82 M222 74 L233 70" stroke="#a89f91" stroke-width="2.6" stroke-linecap="round" />
+
+  <!-- Arms -->
+  <path
+    d="M143 146 C128 164 116 184 108 202"
+    stroke="url(#stone)"
+    stroke-width="12"
+    stroke-linecap="round"
+    fill="none"
+  />
+  <path
+    d="M257 146 C272 168 281 194 285 218"
+    stroke="url(#stone)"
+    stroke-width="12"
+    stroke-linecap="round"
+    fill="none"
+  />
+
+  <!-- Scales held out on the left -->
+  <g stroke="#c8a86f" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M108 202 V 228" />
+    <path d="M52 228 H164" />
+    <path d="M52 228 V 240" />
+    <path d="M164 228 V 240" />
+    <path d="M52 240 L36 276 H68 Z" fill="#c8a86f" fill-opacity="0.16" />
+    <path d="M164 240 L148 276 H180 Z" fill="#c8a86f" fill-opacity="0.16" />
+    <circle cx="108" cy="228" r="3.4" fill="#c8a86f" stroke="none" />
+  </g>
+
+  <!-- Sword held point-down on the right -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M282 214 V 226" stroke="#c8a86f" stroke-width="3" fill="none" />
+    <circle cx="282" cy="211" r="3.6" fill="#c8a86f" stroke="none" />
+    <path d="M268 236 H296" stroke="#c8a86f" stroke-width="4" fill="none" />
+    <path d="M278 240 L281 388 L285 404 L289 388 L292 240 Z" fill="url(#steel)" />
+    <path d="M285 240 V 400" stroke="#f2f0ec" stroke-opacity="0.55" stroke-width="1" fill="none" />
+  </g>
+
+  <!-- Gold rim light on the lit edge -->
+  <path
+    d="M257 138 C268 165 278 240 286 318 C291 372 295 406 298 424"
+    stroke="url(#rim)"
+    stroke-width="2.4"
+    fill="none"
+    stroke-linecap="round"
+  />
+  <path
+    d="M143 138 C132 165 122 240 114 318 C109 372 105 406 102 424"
+    stroke="#ffffff"
+    stroke-opacity="0.16"
+    stroke-width="2"
+    fill="none"
+    stroke-linecap="round"
+  />
+</svg>

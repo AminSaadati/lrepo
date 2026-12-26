@@ -1,0 +1,114 @@
+@if (attorney(); as attorney) {
+  <section class="page-hero">
+    <div class="pattern-grid" aria-hidden="true"></div>
+    <div class="container page-hero__inner">
+      <nav class="breadcrumb" aria-label="مسیر صفحه">
+        <a routerLink="/">خانه</a>
+        <span class="breadcrumb__sep">/</span>
+        <a routerLink="/team">وکلا</a>
+        <span class="breadcrumb__sep">/</span>
+        <span aria-current="page">{{ attorney.fullName }}</span>
+      </nav>
+      <p class="eyebrow">{{ attorney.role }}</p>
+      <h1 class="page-hero__title">{{ attorney.fullName }}</h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container profile">
+      <aside class="profile__aside" appReveal>
+        <span [class]="'profile__portrait monogram monogram--' + attorney.portraitTone">
+          {{ attorney.initials }}
+        </span>
+
+        <dl class="profile__meta">
+          <div class="profile__row">
+            <dt>شماره پروانه</dt>
+            <dd>{{ attorney.barNumber }}</dd>
+          </div>
+          <div class="profile__row">
+            <dt>سابقه کار</dt>
+            <dd>{{ years() }} سال</dd>
+          </div>
+          <div class="profile__row">
+            <dt>زبان کاری</dt>
+            <dd>{{ attorney.languages.join('، ') }}</dd>
+          </div>
+        </dl>
+
+        <a class="btn btn--primary btn--block" routerLink="/contact">درخواست وقت مشاوره</a>
+        <a class="profile__email" [href]="'mailto:' + attorney.email">
+          <app-icon name="mail" [size]="15" />
+          {{ attorney.email }}
+        </a>
+      </aside>
+
+      <div class="profile__main">
+        <div class="prose" appReveal>
+          @for (paragraph of attorney.bio; track $index) {
+            <p>{{ paragraph }}</p>
+          }
+        </div>
+
+        <section class="profile__block" appReveal>
+          <h2 class="profile__heading">تخصص‌ها</h2>
+          <ul class="cluster">
+            @for (item of attorney.expertise; track item) {
+              <li class="pill pill--accent">{{ item }}</li>
+            }
+          </ul>
+        </section>
+
+        <section class="profile__block" appReveal>
+          <h2 class="profile__heading">تحصیلات</h2>
+          <ul class="profile__list">
+            @for (item of attorney.education; track item) {
+              <li>
+                <span class="profile__bullet" aria-hidden="true">
+                  <app-icon name="check" [size]="12" />
+                </span>
+                <span>{{ item }}</span>
+              </li>
+            }
+          </ul>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  @if (articles().length) {
+    <section class="section band" appReveal>
+      <div class="container">
+        <div class="articles-head">
+          <p class="eyebrow">مقالات</p>
+          <h2>نوشته‌های {{ attorney.fullName }}</h2>
+        </div>
+
+        <div class="grid grid--3 grid--gap-lg">
+          @for (article of articles(); track article.slug) {
+            <app-insight-card [insight]="article" />
+          }
+        </div>
+      </div>
+    </section>
+  }
+
+  <app-cta-band
+    title="می‌خواهید پرونده خود را با ایشان بررسی کنید؟"
+    text="در جلسه ارزیابی، وضعیت پرونده و گزینه‌های پیش رو مشخص می‌شود."
+    secondaryLabel="همه وکلا"
+    secondaryPath="/team"
+  />
+} @else {
+  <section class="section missing">
+    <div class="container container--narrow">
+      <p class="eyebrow">صفحه پیدا نشد</p>
+      <h1 class="h2">این وکیل در فهرست دفتر نیست</h1>
+      <p class="lead">فهرست کامل وکلای دفتر را ببینید یا با دفتر تماس بگیرید.</p>
+      <a class="btn btn--primary" routerLink="/team">
+        بازگشت به وکلا
+        <app-icon name="arrow" [size]="16" />
+      </a>
+    </div>
+  </section>
+}

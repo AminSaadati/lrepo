@@ -1,0 +1,7 @@
+<div class="stat">
+  <span class="stat__value">{{ stat().value }}</span>
+  <span class="stat__label">{{ stat().label }}</span>
+  @if (stat().note) {
+    <span class="stat__note">{{ stat().note }}</span>
+  }
+</div>

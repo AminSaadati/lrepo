@@ -1,0 +1,105 @@
+<footer class="footer section--ink">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <app-logo [size]="46" [inverted]="true" />
+        <p class="footer__blurb">
+          {{ firm.tagline }}؛ از سال {{ firm.foundedYear }} در کنار کسب‌وکارها و خانواده‌ها در تهران.
+        </p>
+
+        <form class="footer__news" (submit)="subscribe($event, emailInput)">
+          <label class="sr-only" for="footer-email">رایانامه برای دریافت مقالات</label>
+          <input
+            #emailInput
+            id="footer-email"
+            class="control footer__input"
+            type="email"
+            placeholder="رایانامه شما"
+            autocomplete="email"
+          />
+          <button class="btn btn--light btn--sm" type="submit">عضویت</button>
+        </form>
+
+        <div class="footer__socials">
+          @for (social of firm.socials; track social.label) {
+            <a
+              class="footer__social"
+              [href]="social.href"
+              target="_blank"
+              rel="noopener noreferrer"
+              [attr.aria-label]="social.label"
+            >
+              <app-icon [name]="social.icon" [size]="16" />
+            </a>
+          }
+        </div>
+      </div>
+
+      <nav class="footer__col" aria-labelledby="footer-practices">
+        <h2 class="footer__heading" id="footer-practices">حوزه‌های فعالیت</h2>
+        <ul class="footer__list">
+          @for (practice of practices; track practice.slug) {
+            <li>
+              <a [routerLink]="['/practices', practice.slug]">{{ practice.title }}</a>
+            </li>
+          }
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-labelledby="footer-links">
+        <h2 class="footer__heading" id="footer-links">دسترسی سریع</h2>
+        <ul class="footer__list">
+          @for (link of quickLinks; track link.path) {
+            <li>
+              <a [routerLink]="link.path">{{ link.label }}</a>
+            </li>
+          }
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <h2 class="footer__heading">تماس با ما</h2>
+        <ul class="footer__list footer__list--contact">
+          <li>
+            <a [href]="firm.phone.href">
+              <app-icon name="phone" [size]="14" />
+              <span>{{ firm.phone.value }}</span>
+            </a>
+          </li>
+          <li>
+            <a [href]="firm.mobile.href">
+              <app-icon name="mobile" [size]="14" />
+              <span>{{ firm.mobile.value }}</span>
+            </a>
+          </li>
+          <li>
+            <a [href]="firm.email.href">
+              <app-icon name="mail" [size]="14" />
+              <span>{{ firm.email.value }}</span>
+            </a>
+          </li>
+          <li class="footer__address">
+            <app-icon name="pin" [size]="14" />
+            <span>{{ firm.address.value }}</span>
+          </li>
+        </ul>
+
+        <ul class="footer__hours">
+          @for (row of firm.hours; track row.days) {
+            <li>
+              <span>{{ row.days }}</span>
+              <span>{{ row.hours }}</span>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p>© {{ year }} {{ firm.legalName }} — کلیه حقوق محفوظ است.</p>
+      <p class="footer__note">
+        این وب‌سایت یک نمونه نمایشی است و محتوای آن جنبه مشاوره حقوقی واقعی ندارد.
+      </p>
+    </div>
+  </div>
+</footer>

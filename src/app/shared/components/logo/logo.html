@@ -1,0 +1,36 @@
+<span class="logo" [class.logo--inverted]="inverted()">
+  <span class="logo__mark" [style.inline-size.px]="size()" [style.block-size.px]="size()">
+    <svg viewBox="0 0 44 44" fill="none" aria-hidden="true" focusable="false">
+      <rect
+        x="0.75"
+        y="0.75"
+        width="42.5"
+        height="42.5"
+        rx="5"
+        stroke="currentColor"
+        stroke-width="1"
+        opacity="0.28"
+      />
+      <g
+        stroke="var(--gold)"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <circle cx="22" cy="11.5" r="1.9" />
+        <path d="M22 14v17.5" />
+        <path d="M12.5 17.5h19" />
+        <path d="M12.5 17.5 8 26.5h9z" />
+        <path d="M31.5 17.5 27 26.5h9z" />
+        <path d="M16 33.5h12" />
+      </g>
+    </svg>
+  </span>
+
+  @if (wordmark()) {
+    <span class="logo__text">
+      <span class="logo__eyebrow">دفتر حقوقی</span>
+      <span class="logo__name">{{ firmName }}</span>
+    </span>
+  }
+</span>

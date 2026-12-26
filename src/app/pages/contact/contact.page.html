@@ -1,0 +1,166 @@
+<section class="page-hero">
+  <div class="pattern-grid" aria-hidden="true"></div>
+  <div class="container page-hero__inner">
+    <nav class="breadcrumb" aria-label="مسیر صفحه">
+      <a routerLink="/">خانه</a>
+      <span class="breadcrumb__sep">/</span>
+      <span aria-current="page">تماس با ما</span>
+    </nav>
+    <h1 class="page-hero__title">یک تماس تا روشن شدن مسیر پرونده</h1>
+    <p class="lead page-hero__lead">
+      فرم زیر را پر کنید یا مستقیم تماس بگیرید. پاسخ اولیه حداکثر تا پایان روز کاری بعد
+      داده می‌شود.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container contact">
+    <div class="contact__form" appReveal>
+      <h2 class="contact__heading">درخواست مشاوره</h2>
+      <p class="contact__hint">فیلدهای ستاره‌دار الزامی هستند.</p>
+
+      <form class="form" [formGroup]="form" (submit)="$event.preventDefault(); submit()" novalidate>
+        <div class="form__row">
+          <div class="field" [class.field--invalid]="showError(form.controls.fullName)">
+            <label class="field__label" for="fullName">نام و نام خانوادگی *</label>
+            <input
+              id="fullName"
+              class="control"
+              type="text"
+              formControlName="fullName"
+              autocomplete="name"
+              placeholder="مثلاً سارا احمدی"
+            />
+            @if (showError(form.controls.fullName)) {
+              <p class="field__error">نام خود را کامل وارد کنید (حداقل ۳ حرف).</p>
+            }
+          </div>
+
+          <div class="field" [class.field--invalid]="showError(form.controls.phone)">
+            <label class="field__label" for="phone">شماره تماس *</label>
+            <input
+              id="phone"
+              class="control"
+              type="tel"
+              formControlName="phone"
+              autocomplete="tel"
+              inputmode="tel"
+              placeholder="۰۹۱۲۳۴۵۶۷۸۹"
+            />
+            @if (showError(form.controls.phone)) {
+              <p class="field__error">شماره موبایل معتبر وارد کنید؛ با ارقام فارسی هم پذیرفته می‌شود.</p>
+            }
+          </div>
+        </div>
+
+        <div class="form__row">
+          <div class="field" [class.field--invalid]="showError(form.controls.email)">
+            <label class="field__label" for="email">رایانامه</label>
+            <input
+              id="email"
+              class="control"
+              type="email"
+              formControlName="email"
+              autocomplete="email"
+              placeholder="name@example.com"
+            />
+            @if (showError(form.controls.email)) {
+              <p class="field__error">قالب رایانامه درست نیست.</p>
+            }
+          </div>
+
+          <div class="field" [class.field--invalid]="showError(form.controls.practiceSlug)">
+            <label class="field__label" for="practiceSlug">حوزه موضوع *</label>
+            <select id="practiceSlug" class="control" formControlName="practiceSlug">
+              <option value="" disabled>یک حوزه انتخاب کنید</option>
+              @for (practice of practices; track practice.slug) {
+                <option [value]="practice.slug">{{ practice.title }}</option>
+              }
+            </select>
+            @if (showError(form.controls.practiceSlug)) {
+              <p class="field__error">حوزه موضوع را انتخاب کنید.</p>
+            }
+          </div>
+        </div>
+
+        <div class="field" [class.field--invalid]="showError(form.controls.message)">
+          <label class="field__label" for="message">شرح مختصر موضوع *</label>
+          <textarea
+            id="message"
+            class="control"
+            formControlName="message"
+            placeholder="در چند خط بنویسید موضوع چیست، در چه مرحله‌ای است و چه مدارکی دارید."
+          ></textarea>
+          @if (showError(form.controls.message)) {
+            <p class="field__error">شرح موضوع را بنویسید (حداقل ۲۰ حرف).</p>
+          }
+        </div>
+
+        <div class="field" [class.field--invalid]="showError(form.controls.consent)">
+          <label class="checkbox">
+            <input type="checkbox" formControlName="consent" />
+            <span>
+              می‌دانم این فرم یک درخواست اولیه است و رابطه وکیل و موکل تنها با قرارداد
+              وکالت ایجاد می‌شود.
+            </span>
+          </label>
+          @if (showError(form.controls.consent)) {
+            <p class="field__error">برای ارسال، تأیید این مورد لازم است.</p>
+          }
+        </div>
+
+        <button class="btn btn--primary btn--lg" type="submit" [disabled]="submitting()">
+          @if (submitting()) {
+            در حال ارسال…
+          } @else {
+            ارسال درخواست
+          }
+        </button>
+      </form>
+    </div>
+
+    <aside class="contact__info" appReveal [appRevealDelay]="120">
+      <h2 class="contact__heading">اطلاعات دفتر</h2>
+
+      <ul class="info-list">
+        @for (channel of [firm.phone, firm.mobile, firm.email]; track channel.label) {
+          <li class="info">
+            <span class="info__icon"><app-icon [name]="channel.icon" [size]="16" /></span>
+            <span class="info__body">
+              <span class="info__label">{{ channel.label }}</span>
+              <a class="info__value" [href]="channel.href">{{ channel.value }}</a>
+            </span>
+          </li>
+        }
+        <li class="info">
+          <span class="info__icon"><app-icon [name]="firm.address.icon" [size]="16" /></span>
+          <span class="info__body">
+            <span class="info__label">{{ firm.address.label }}</span>
+            <a class="info__value" [href]="firm.address.href" target="_blank" rel="noopener noreferrer">
+              {{ firm.address.value }}
+            </a>
+          </span>
+        </li>
+      </ul>
+
+      <div class="hours">
+        <h3 class="hours__title">ساعت کاری</h3>
+        <ul>
+          @for (row of firm.hours; track row.days) {
+            <li>
+              <span>{{ row.days }}</span>
+              <span class="hours__value">{{ row.hours }}</span>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <div class="map" aria-hidden="true">
+        <div class="map__grid"></div>
+        <span class="map__pin"><app-icon name="pin" [size]="20" /></span>
+        <span class="map__caption">برج نگین، ولیعصر</span>
+      </div>
+    </aside>
+  </div>
+</section>

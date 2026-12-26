@@ -1,0 +1,25 @@
+<section class="cta section--ink" aria-labelledby="cta-title">
+  <div class="cta__pattern" aria-hidden="true"></div>
+
+  <div class="container cta__inner">
+    <div class="cta__copy">
+      <p class="eyebrow">شروع از یک گفت‌وگو</p>
+      <h2 class="cta__title" id="cta-title">{{ title() }}</h2>
+      @if (text()) {
+        <p class="cta__text">{{ text() }}</p>
+      }
+    </div>
+
+    <div class="cta__actions">
+      <a class="btn btn--light" [routerLink]="primaryPath()">
+        {{ primaryLabel() }}
+        <app-icon name="arrow" [size]="16" />
+      </a>
+      @if (secondaryLabel()) {
+        <a class="btn btn--outline-light" [routerLink]="secondaryPath()">
+          {{ secondaryLabel() }}
+        </a>
+      }
+    </div>
+  </div>
+</section>

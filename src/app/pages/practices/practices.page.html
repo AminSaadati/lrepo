@@ -1,0 +1,32 @@
+<section class="page-hero">
+  <div class="pattern-grid" aria-hidden="true"></div>
+  <div class="container page-hero__inner">
+    <nav class="breadcrumb" aria-label="مسیر صفحه">
+      <a routerLink="/">خانه</a>
+      <span class="breadcrumb__sep">/</span>
+      <span aria-current="page">حوزه‌های فعالیت</span>
+    </nav>
+    <h1 class="page-hero__title">حوزه‌هایی که در آن‌ها پرونده می‌پذیریم</h1>
+    <p class="lead page-hero__lead">
+      هر حوزه صفحه مستقل دارد: دامنه دقیق خدمات، مسیر کار، پرسش‌های متداول و وکیل مسئول.
+      این‌طوری پیش از تماس می‌دانید پرونده شما دقیقاً کجا قرار می‌گیرد.
+    </p>
+  </div>
+</section>
+
+<section class="section" appReveal>
+  <div class="container">
+    <div class="grid grid--3 grid--gap-lg">
+      @for (practice of practices; track practice.slug; let i = $index) {
+        <app-practice-card appReveal [appRevealDelay]="i * 60" [practice]="practice" />
+      }
+    </div>
+  </div>
+</section>
+
+<app-cta-band
+  title="پرونده شما در یکی از این حوزه‌ها جا می‌گیرد؟"
+  text="اگر مطمئن نیستید کدام حوزه مربوط به شماست، در تماس اول مشخص می‌کنیم."
+  secondaryLabel="درباره دفتر"
+  secondaryPath="/about"
+/>

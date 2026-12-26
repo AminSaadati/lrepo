@@ -1,0 +1,20 @@
+<svg
+  [attr.width]="size()"
+  [attr.height]="size()"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  [attr.stroke-width]="strokeWidth()"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+>
+  @for (shape of shapes(); track $index) {
+    @if (shape.filled) {
+      <path [attr.d]="shape.d" fill="currentColor" stroke="none" />
+    } @else {
+      <path [attr.d]="shape.d" />
+    }
+  }
+</svg>

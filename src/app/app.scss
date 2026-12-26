@@ -1,0 +1,15 @@
+:host {
+  display: block;
+}
+
+main {
+  display: block;
+  min-block-size: 50vh;
+}
+
+/* Keep the fixed mobile action bar from covering the end of the footer. */
+@media (max-width: 767px) {
+  :host {
+    padding-block-end: 4.25rem;
+  }
+}

@@ -1,0 +1,98 @@
+<section class="page-hero">
+  <div class="pattern-grid" aria-hidden="true"></div>
+  <div class="container page-hero__inner">
+    <nav class="breadcrumb" aria-label="مسیر صفحه">
+      <a routerLink="/">خانه</a>
+      <span class="breadcrumb__sep">/</span>
+      <span aria-current="page">درباره ما</span>
+    </nav>
+    <!-- <h1 class="page-hero__title">دفتری که پیش از دادگاه فکر می‌کند</h1> -->
+    <p class="lead page-hero__lead">
+      ما وکیلِ پرونده‌های سخت هستیم، اما ترجیح می‌دهیم پرونده ساخته نشود. کار اصلی دفتر،
+      تبدیل تصمیم‌های حقوقی از حدس به محاسبه است.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split split--start">
+    <div class="prose" appReveal>
+      <p>
+        دفتر حقوقی پارس و همکاران در سال {{ firm.foundedYear }} با یک اتاق کوچک و تمرکز بر
+        قراردادهای تجاری شروع شد. آن روزها بیشتر مشتریان ما شرکت‌های کوچکی بودند که قراردادشان
+        را از اینترنت برداشته بودند و بندهای آن هیچ ربطی به کسب‌وکارشان نداشت.
+      </p>
+      <p>
+        هجده سال بعد، همان نگاه باقی مانده است: پیش از امضا، پیش از شکایت، پیش از تصمیم. هر
+        پرونده با یک جلسه ارزیابی شروع می‌شود که در آن سه چیز روشن می‌شود — وضعیت فعلی پرونده،
+        گزینه‌های واقعی پیش رو و هزینه هر گزینه.
+      </p>
+      <p>
+        ما ادعا نمی‌کنیم همه پرونده‌ها را می‌بریم؛ هیچ وکیلی نمی‌تواند چنین چیزی را تضمین کند.
+        تعهد ما این است که هیچ موکلی بدون دانستن ریسک وارد مسیر نشود و در هیچ مرحله‌ای از
+        پرونده، بی‌خبر نماند.
+      </p>
+    </div>
+
+    <aside class="facts surface surface--pad" appReveal [appRevealDelay]="120">
+      <h2 class="facts__title">دفتر در یک نگاه</h2>
+      <dl class="facts__list">
+        @for (fact of facts; track fact.label) {
+          <div class="facts__row">
+            <dt>{{ fact.label }}</dt>
+            <dd>{{ fact.value }}</dd>
+          </div>
+        }
+      </dl>
+      <a class="link-arrow facts__link" routerLink="/contact">
+        مسیر و ساعت کاری
+        <app-icon name="arrow" [size]="15" />
+      </a>
+    </aside>
+  </div>
+</section>
+
+<section class="section band">
+  <div class="container">
+    <app-section-heading
+      eyebrow="ارزش‌های دفتر"
+      title="چهار اصلی که در هر پرونده رعایت می‌شود"
+      lead="این چهار مورد قواعد داخلی دفتر است، نه شعار روی دیوار."
+    />
+
+    <div class="grid grid--4 grid--gap-lg">
+      @for (value of values; track value.title; let i = $index) {
+        <article class="value" appReveal [appRevealDelay]="i * 60">
+          <span class="value__icon">
+            <app-icon [name]="value.icon" [size]="20" />
+          </span>
+          <h3 class="value__title">{{ value.title }}</h3>
+          <p class="value__text">{{ value.text }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <app-section-heading eyebrow="مسیر دفتر" title="نقاط عطف" lead="آنچه در هجده سال گذشته تغییر کرد." />
+
+    <ol class="timeline">
+      @for (milestone of milestones; track milestone.year; let i = $index) {
+        <li class="timeline__item" appReveal [appRevealDelay]="i * 50">
+          <span class="timeline__year">{{ milestone.year }}</span>
+          <div class="timeline__body">
+            <h3 class="timeline__title">{{ milestone.title }}</h3>
+            <p class="timeline__text">{{ milestone.text }}</p>
+          </div>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<app-cta-band
+  title="می‌خواهید درباره پرونده خودتان صحبت کنیم؟"
+  text="یک جلسه کوتاه، بدون تعهد و با پاسخ‌های مشخص؛ نه وعده‌های کلی."
+/>

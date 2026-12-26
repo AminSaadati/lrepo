@@ -1,0 +1,26 @@
+:host {
+  display: block;
+}
+
+.not-found {
+  position: relative;
+  overflow: hidden;
+  min-block-size: 60vh;
+}
+
+.not-found__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.not-found__code {
+  font-size: clamp(4rem, 14vw, 9rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--gold);
+  opacity: 0.5;
+  font-variant-numeric: tabular-nums;
+}

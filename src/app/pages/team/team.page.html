@@ -1,0 +1,32 @@
+<section class="page-hero">
+  <div class="pattern-grid" aria-hidden="true"></div>
+  <div class="container page-hero__inner">
+    <nav class="breadcrumb" aria-label="مسیر صفحه">
+      <a routerLink="/">خانه</a>
+      <span class="breadcrumb__sep">/</span>
+      <span aria-current="page">وکلا</span>
+    </nav>
+    <h1 class="page-hero__title">وکلای دفتر</h1>
+    <p class="lead page-hero__lead">
+      هر پرونده یک وکیل مسئول دارد. این فهرست نشان می‌دهد هر نفر در چه حوزه‌ای کار می‌کند و
+      سابقه حرفه‌ای او چیست.
+    </p>
+  </div>
+</section>
+
+<section class="section" appReveal>
+  <div class="container">
+    <div class="grid grid--4 grid--gap-lg">
+      @for (attorney of attorneys; track attorney.slug; let i = $index) {
+        <app-attorney-card appReveal [appRevealDelay]="i * 55" [attorney]="attorney" />
+      }
+    </div>
+  </div>
+</section>
+
+<app-cta-band
+  title="نمی‌دانید پرونده شما به کدام وکیل مربوط است؟"
+  text="در تماس اول، موضوع بررسی و به وکیل مربوط ارجاع می‌شود."
+  secondaryLabel="حوزه‌های فعالیت"
+  secondaryPath="/practices"
+/>

@@ -1,0 +1,129 @@
+:host {
+  display: block;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+
+.meta__dot {
+  color: var(--muted-soft);
+}
+
+.article {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  color: var(--text);
+}
+
+.article p {
+  font-size: 1.0625rem;
+  line-height: 2.05;
+  color: var(--text);
+}
+
+.article__sub {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  color: var(--text-strong);
+  margin-block-start: 0.75rem;
+}
+
+.article__list {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding-inline-start: 1.1rem;
+}
+
+.article__list li {
+  font-size: 1rem;
+  line-height: 1.95;
+  color: var(--text);
+}
+
+.article__list li::marker {
+  color: var(--gold);
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-block-start: clamp(2.25rem, 4vw, 3.25rem);
+  padding: clamp(1.25rem, 2.4vw, 1.75rem);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.author__avatar {
+  inline-size: 3.5rem;
+  block-size: 3.5rem;
+  font-size: 1.0625rem;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  flex: none;
+}
+
+.author__body {
+  flex: 1;
+  min-inline-size: 12rem;
+}
+
+.author__label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.author__name {
+  display: inline-block;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-strong);
+}
+
+.author__name:hover {
+  color: var(--accent);
+}
+
+.author__role {
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+
+.author__link {
+  flex: none;
+}
+
+.related-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-block-end: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.missing .container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  align-items: flex-start;
+}
+
+@media (max-width: 560px) {
+  .author {
+    align-items: flex-start;
+  }
+
+  .author__link {
+    margin-inline-start: 4.5rem;
+  }
+}

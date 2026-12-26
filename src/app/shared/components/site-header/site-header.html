@@ -1,0 +1,174 @@
+<div class="utility">
+  <div class="container utility__inner">
+    <div class="utility__group">
+      <a class="utility__item" [href]="firm.phone.href">
+        <app-icon name="phone" [size]="14" />
+        <span>{{ firm.phone.value }}</span>
+      </a>
+      <span class="utility__sep" aria-hidden="true"></span>
+      <span class="utility__item">
+        <app-icon name="clock" [size]="14" />
+        <span>{{ openingSummary }}</span>
+      </span>
+    </div>
+    <span class="utility__item utility__item--muted">
+      <app-icon name="pin" [size]="14" />
+      <span>تهران، خیابان ولیعصر، برج نگین</span>
+    </span>
+  </div>
+</div>
+
+<header class="header" [class.header--scrolled]="scrolled()">
+  <div class="container header__inner">
+    <a class="header__brand" routerLink="/" aria-label="صفحه اصلی دفتر حقوقی پارس و همکاران">
+      <app-logo [size]="42" />
+    </a>
+
+    <nav class="nav" aria-label="ناوبری اصلی">
+      <ul class="nav__list">
+        @for (item of navItems; track item.path) {
+          <li
+            class="nav__item"
+            (mouseenter)="onItemEnter(item)"
+            (mouseleave)="onItemLeave(item)"
+          >
+            @if (item.children) {
+              <button
+                type="button"
+                class="nav__link nav__link--toggle"
+                [class.is-open]="openMenu() === item.path"
+                [attr.aria-expanded]="openMenu() === item.path"
+                (click)="toggleMenu(item.path)"
+              >
+                {{ item.label }}
+                <app-icon name="chevron" [size]="13" />
+              </button>
+
+              <div class="mega" [class.mega--open]="openMenu() === item.path">
+                <div class="mega__inner">
+                  <p class="mega__eyebrow">حوزه‌های فعالیت</p>
+                  <ul class="mega__list">
+                    @for (child of item.children; track child.path) {
+                      <li>
+                        <a class="mega__link" [routerLink]="child.path" (click)="closeMenu()">
+                          <app-icon name="arrow" [size]="14" />
+                          <span>{{ child.label }}</span>
+                        </a>
+                      </li>
+                    }
+                  </ul>
+                  <a class="mega__all" routerLink="/practices" (click)="closeMenu()">
+                    مشاهده همه حوزه‌ها
+                    <app-icon name="arrow" [size]="15" />
+                  </a>
+                </div>
+              </div>
+            } @else {
+              <a
+                class="nav__link"
+                [routerLink]="item.path"
+                routerLinkActive="is-active"
+                [routerLinkActiveOptions]="{ exact: item.path === '/' }"
+              >
+                {{ item.label }}
+              </a>
+            }
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <div class="header__actions">
+      <a class="header__call" [href]="firm.phone.href">
+        <app-icon name="phone" [size]="15" />
+        <span>{{ firm.phone.value }}</span>
+      </a>
+      <a class="btn btn--primary btn--sm header__cta" routerLink="/contact">مشاوره تخصصی</a>
+      <button
+        type="button"
+        class="burger"
+        aria-label="باز کردن منو"
+        [attr.aria-expanded]="drawerOpen()"
+        (click)="openDrawer()"
+      >
+        <app-icon name="menu" [size]="22" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="scrim" [class.is-open]="drawerOpen()" (click)="closeDrawer()" aria-hidden="true"></div>
+
+<aside
+  class="drawer"
+  [class.is-open]="drawerOpen()"
+  role="dialog"
+  aria-modal="true"
+  aria-label="منوی اصلی"
+>
+  <div class="drawer__head">
+    <app-logo [size]="38" />
+    <button
+      #drawerClose
+      type="button"
+      class="drawer__close"
+      aria-label="بستن منو"
+      (click)="closeDrawer()"
+    >
+      <app-icon name="close" [size]="18" />
+    </button>
+  </div>
+
+  <nav class="drawer__nav" aria-label="ناوبری موبایل">
+    <ul>
+      @for (item of navItems; track item.path) {
+        <li class="drawer__item">
+          @if (item.children) {
+            <button
+              type="button"
+              class="drawer__link drawer__link--toggle"
+              [attr.aria-expanded]="expandedMobile() === item.path"
+              (click)="toggleMobileSection(item.path)"
+            >
+              <span>{{ item.label }}</span>
+              <app-icon [name]="expandedMobile() === item.path ? 'minus' : 'plus'" [size]="15" />
+            </button>
+
+            @if (expandedMobile() === item.path) {
+              <ul class="drawer__sub">
+                <li>
+                  <a [routerLink]="item.path" (click)="closeDrawer()">همه حوزه‌ها</a>
+                </li>
+                @for (child of item.children; track child.path) {
+                  <li>
+                    <a [routerLink]="child.path" (click)="closeDrawer()">{{ child.label }}</a>
+                  </li>
+                }
+              </ul>
+            }
+          } @else {
+            <a
+              class="drawer__link"
+              [routerLink]="item.path"
+              routerLinkActive="is-active"
+              [routerLinkActiveOptions]="{ exact: item.path === '/' }"
+              (click)="closeDrawer()"
+            >
+              {{ item.label }}
+            </a>
+          }
+        </li>
+      }
+    </ul>
+  </nav>
+
+  <div class="drawer__foot">
+    <a class="btn btn--primary btn--block" routerLink="/contact" (click)="closeDrawer()">
+      درخواست مشاوره
+    </a>
+    <a class="drawer__call" [href]="firm.phone.href">
+      <app-icon name="phone" [size]="16" />
+      {{ firm.mobile.value }}
+    </a>
+  </div>
+</aside>

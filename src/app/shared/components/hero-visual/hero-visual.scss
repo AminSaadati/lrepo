@@ -1,0 +1,273 @@
+:host {
+  display: block;
+}
+
+.visual {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Warm bloom behind the statue. */
+.visual__glow {
+  position: absolute;
+  inset-block-start: 12%;
+  inline-size: 72%;
+  block-size: 60%;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.45;
+  background: radial-gradient(circle, var(--gold-soft), transparent 70%);
+}
+
+/* ---- Tilt --------------------------------------------------------------- */
+
+.visual__tilt {
+  inline-size: 100%;
+  max-inline-size: 25rem;
+  transform-style: preserve-3d;
+  transform: perspective(900px) rotateY(calc(var(--px, 0) * 5deg))
+    rotateX(calc(var(--py, 0) * -5deg));
+  transition: transform 480ms var(--ease);
+}
+
+.visual__frame {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 4 / 5;
+  padding: 0;
+  cursor: pointer;
+  background: linear-gradient(165deg, #1b2b27 0%, #0c1512 100%);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-3);
+  transition: box-shadow var(--dur-2) var(--ease);
+}
+
+.visual__frame:hover {
+  box-shadow: var(--shadow-3), 0 0 0 1px var(--gold-line);
+}
+
+.visual__layer {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+/* Back layer drifts with the pointer — farthest from the viewer. */
+.visual__layer--rings {
+  transform: translate3d(calc(var(--px, 0) * 16px), calc(var(--py, 0) * 16px), 0);
+  transition: transform 480ms var(--ease);
+}
+
+.visual__layer--rings svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+/* Statue moves against the frame for depth. The drift lives on the image so the
+   two transforms never overwrite each other. */
+.visual__layer--statue {
+  transform: translate3d(calc(var(--px, 0) * -10px), calc(var(--py, 0) * -10px), 0);
+  transition: transform 480ms var(--ease);
+}
+
+.visual__layer--statue img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  transform-origin: center bottom;
+}
+
+@keyframes statue-drift {
+  from {
+    transform: scale(1.02);
+  }
+
+  to {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes frame-enter {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+}
+
+.visual__spotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at calc(50% + var(--px, 0) * 45%) calc(48% + var(--py, 0) * 45%),
+    rgba(216, 196, 160, 0.22),
+    transparent 55%
+  );
+}
+
+/* ---- Seal --------------------------------------------------------------- */
+
+.seal {
+  position: absolute;
+  inset-block-start: 7%;
+  inset-inline-end: -0.5rem;
+  display: grid;
+  place-items: center;
+  inline-size: 5.5rem;
+  block-size: 5.5rem;
+  color: var(--accent);
+  background: var(--paper);
+  border-radius: 50%;
+  box-shadow: var(--shadow-2);
+  transform: translate3d(calc(var(--px, 0) * 22px), calc(var(--py, 0) * 22px), 0);
+  transition: transform 480ms var(--ease);
+}
+
+.seal__ring {
+  position: absolute;
+  inset: 5px;
+  border: 1px dashed var(--gold);
+  border-radius: 50%;
+}
+
+.seal__icon {
+  display: inline-flex;
+}
+
+@keyframes seal-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---- Floating case card ------------------------------------------------- */
+
+.visual__card {
+  position: absolute;
+  inset-block-end: 7%;
+  inset-inline-start: -1.25rem;
+  inline-size: 13rem;
+  padding: 0.85rem 1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-inline-start: 2px solid var(--gold);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-2);
+  transform: translate3d(calc(var(--px, 0) * 22px), calc(var(--py, 0) * 22px), 0);
+  transition: transform 480ms var(--ease);
+}
+
+.visual__card-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.visual__card-title {
+  margin-block: 0.15rem 0.2rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--text-strong);
+}
+
+.visual__card-meta {
+  font-size: 0.6875rem;
+  color: var(--muted);
+}
+
+/* ---- Caption ------------------------------------------------------------ */
+
+.visual__caption {
+  min-block-size: 1.7rem;
+  margin: 0;
+  padding: 0.28rem 0.85rem;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--text-strong);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity var(--dur-2) var(--ease),
+    transform var(--dur-2) var(--ease);
+  pointer-events: none;
+}
+
+.visual__caption.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---- Motion ------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .visual__frame {
+    animation: frame-enter 900ms var(--ease) both;
+  }
+
+  .visual__layer--statue img {
+    animation: statue-drift 22s ease-in-out infinite alternate;
+  }
+
+  .seal__ring {
+    animation: seal-spin 26s linear infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .visual__tilt,
+  .seal,
+  .visual__card,
+  .visual__layer--rings,
+  .visual__layer--statue {
+    transform: none;
+    transition: none;
+  }
+
+  .visual__spotlight {
+    display: none;
+  }
+}
+
+/* Touch devices: no cursor to follow, so keep the frame flat. */
+@media (hover: none) {
+  .visual__tilt,
+  .seal,
+  .visual__card,
+  .visual__layer--rings,
+  .visual__layer--statue {
+    transform: none;
+  }
+
+  .visual__spotlight {
+    display: none;
+  }
+}
+
+/* ---- Responsive --------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .visual__tilt {
+    max-inline-size: 21rem;
+  }
+
+  .seal {
+    display: none;
+  }
+
+  .visual__card {
+    position: static;
+    inset: auto;
+    inline-size: min(100%, 21rem);
+    margin-block-start: 0.85rem;
+    transform: none;
+  }
+}

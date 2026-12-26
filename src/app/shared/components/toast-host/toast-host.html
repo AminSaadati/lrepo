@@ -1,0 +1,15 @@
+<div class="toast-stack" role="status" aria-live="polite">
+  @for (toast of toasts(); track toast.id) {
+    <div class="toast" [class.toast--error]="toast.tone === 'error'">
+      <span>{{ toast.message }}</span>
+      <button
+        type="button"
+        class="toast__close"
+        aria-label="بستن پیام"
+        (click)="dismiss(toast.id)"
+      >
+        <app-icon name="close" [size]="14" />
+      </button>
+    </div>
+  }
+</div>

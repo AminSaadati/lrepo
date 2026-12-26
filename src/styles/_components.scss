@@ -1,0 +1,403 @@
+/* ==========================================================================
+   Component primitives — buttons, links, cards, pills, form controls, toasts
+   Lives globally so per-component styles stay inside the 4 kB budget.
+   ========================================================================== */
+
+/* ---- Buttons ------------------------------------------------------------ */
+
+.btn {
+  --btn-bg: var(--accent);
+  --btn-fg: #fffdf8;
+  --btn-border: transparent;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.875rem 1.6rem;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  color: var(--btn-fg);
+  background: var(--btn-bg);
+  border: 1px solid var(--btn-border);
+  border-radius: var(--radius-xs);
+  transition:
+    background var(--dur-1) var(--ease),
+    color var(--dur-1) var(--ease),
+    border-color var(--dur-1) var(--ease),
+    transform var(--dur-1) var(--ease);
+}
+
+.btn--primary {
+  --btn-bg: var(--accent);
+  --btn-fg: #fffdf8;
+}
+
+.btn--primary:hover {
+  --btn-bg: var(--accent-hover);
+}
+
+.btn--ghost {
+  --btn-bg: transparent;
+  --btn-fg: var(--text-strong);
+  --btn-border: var(--line-strong);
+}
+
+.btn--ghost:hover {
+  --btn-bg: rgba(16, 28, 27, 0.05);
+  --btn-border: var(--text-strong);
+}
+
+/* Inverted button for dark bands. */
+.btn--light {
+  --btn-bg: var(--paper);
+  --btn-fg: var(--ink);
+}
+
+.btn--light:hover {
+  --btn-bg: var(--gold-soft);
+}
+
+.btn--outline-light {
+  --btn-bg: transparent;
+  --btn-fg: var(--paper);
+  --btn-border: rgba(246, 242, 233, 0.35);
+}
+
+.btn--outline-light:hover {
+  --btn-bg: rgba(246, 242, 233, 0.1);
+  --btn-border: var(--paper);
+}
+
+.btn--sm {
+  padding: 0.6rem 1.1rem;
+  font-size: var(--fs-xs);
+}
+
+.btn--lg {
+  padding: 1rem 2rem;
+  font-size: 1rem;
+}
+
+.btn--block {
+  inline-size: 100%;
+}
+
+.btn[disabled],
+.btn[aria-disabled='true'] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+}
+
+/* ---- Text links -------------------------------------------------------- */
+
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-block-end: 0.15rem;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-strong);
+  border-block-end: 1px solid var(--gold-line);
+  transition:
+    gap var(--dur-1) var(--ease),
+    border-color var(--dur-1) var(--ease);
+}
+
+.link-arrow:hover {
+  gap: 0.8rem;
+  border-block-end-color: var(--gold);
+}
+
+.link-quiet {
+  color: var(--muted);
+  transition: color var(--dur-1) var(--ease);
+}
+
+.link-quiet:hover {
+  color: var(--text-strong);
+}
+
+/* ---- Pills & chips ----------------------------------------------------- */
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.7rem;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: 1.7;
+  color: var(--muted);
+  background: var(--paper-2);
+  border-radius: 999px;
+}
+
+.pill--accent {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.chip {
+  padding: 0.45rem 0.95rem;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  transition:
+    color var(--dur-1) var(--ease),
+    background var(--dur-1) var(--ease),
+    border-color var(--dur-1) var(--ease);
+}
+
+.chip:hover {
+  color: var(--text-strong);
+  border-color: var(--text-strong);
+}
+
+.chip[aria-pressed='true'] {
+  color: var(--paper);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+/* ---- Cards ------------------------------------------------------------- */
+
+.card {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  transition:
+    border-color var(--dur-2) var(--ease),
+    box-shadow var(--dur-2) var(--ease),
+    transform var(--dur-2) var(--ease);
+}
+
+.card--pad {
+  padding: clamp(1.25rem, 2.4vw, 2.25rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card--hover:hover {
+    transform: translateY(-3px);
+    border-color: var(--gold-line);
+    box-shadow: var(--shadow-2);
+  }
+}
+
+/* Monogram portrait — square tile with soft corners. Colour comes from one of
+   the red/gray tone modifiers below, never from an inline style. */
+.monogram {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 1;
+  inline-size: 100%;
+  font-size: clamp(1.75rem, 5vw, 2.75rem);
+  font-weight: 700;
+  border-radius: var(--radius-md);
+  background: linear-gradient(155deg, #545a5f 0%, #24282b 100%);
+  color: #ede8e2;
+}
+
+/* Red/gray portrait palette. */
+.monogram--burgundy {
+  background: linear-gradient(155deg, #8e2a3e 0%, #4a1520 100%);
+  color: #f0e9e3;
+}
+
+.monogram--slate {
+  background: linear-gradient(155deg, #545a5f 0%, #24282b 100%);
+  color: #ede8e2;
+}
+
+.monogram--rose {
+  background: linear-gradient(155deg, #e8dfd9 0%, #cfc4bc 100%);
+  color: #7b2233;
+}
+
+/* ---- Form controls ----------------------------------------------------- */
+
+.field {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.field__label {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+.field__hint {
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+
+.field__error {
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.control {
+  inline-size: 100%;
+  padding: 0.8rem 1rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-strong);
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-xs);
+  transition:
+    border-color var(--dur-1) var(--ease),
+    box-shadow var(--dur-1) var(--ease);
+}
+
+.control::placeholder {
+  color: var(--muted-soft);
+}
+
+.control:hover {
+  border-color: rgba(16, 28, 27, 0.35);
+}
+
+.control:focus {
+  outline: none;
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px rgba(16, 28, 27, 0.08);
+}
+
+textarea.control {
+  min-block-size: 8.5rem;
+  resize: vertical;
+}
+
+/* Native select with a hand-drawn chevron, positioned on the inline-end side. */
+select.control {
+  appearance: none;
+  padding-inline-end: 2.5rem;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%235C6B69' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M1 1.5 6 6.5l5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: left 1rem center;
+  background-size: 12px 8px;
+}
+
+.field--invalid .control {
+  border-color: var(--accent);
+}
+
+.field--invalid .control:focus {
+  box-shadow: 0 0 0 3px rgba(123, 34, 51, 0.12);
+}
+
+.checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: var(--fs-sm);
+  line-height: 1.8;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.checkbox input {
+  inline-size: 1.05rem;
+  block-size: 1.05rem;
+  margin-block-start: 0.4rem;
+  accent-color: var(--accent);
+  flex: none;
+  cursor: pointer;
+}
+
+/* ---- Toasts ------------------------------------------------------------ */
+
+.toast-stack {
+  position: fixed;
+  inset-block-end: 1.5rem;
+  inset-inline-start: 1.5rem;
+  z-index: var(--z-toast);
+  display: grid;
+  gap: 0.6rem;
+  inline-size: min(92vw, 380px);
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  font-size: var(--fs-sm);
+  line-height: 1.7;
+  color: var(--paper);
+  background: var(--ink);
+  border-inline-start: 3px solid var(--gold);
+  border-radius: var(--radius-xs);
+  box-shadow: var(--shadow-3);
+  pointer-events: auto;
+}
+
+.toast--success {
+  border-inline-start-color: var(--gold);
+}
+
+.toast--error {
+  border-inline-start-color: #c25a5a;
+}
+
+.toast__close {
+  margin-inline-start: auto;
+  padding: 0.15rem;
+  color: var(--muted-soft);
+  flex: none;
+  transition: color var(--dur-1) var(--ease);
+}
+
+.toast__close:hover {
+  color: var(--paper);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .toast {
+    animation: lf-toast-in 260ms var(--ease) both;
+  }
+}
+
+@keyframes lf-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* ---- Breadcrumb -------------------------------------------------------- */
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+
+.breadcrumb a:hover {
+  color: var(--text-strong);
+}
+
+.breadcrumb__sep {
+  color: var(--muted-soft);
+}

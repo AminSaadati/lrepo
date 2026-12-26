@@ -1,0 +1,113 @@
+/* ==========================================================================
+   Design tokens — "Ivory & Ink" editorial legal
+   Single source of truth for colour, type, space, radius, elevation, motion.
+   Everything downstream references these custom properties only.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ---- Surfaces ---------------------------------------------------------- */
+  --paper: #f6f2e9; /* warm ivory page base */
+  --paper-2: #efe8da; /* recessed band */
+  --paper-3: #e7dfcd; /* deepest warm tone */
+  --card: #fffdf8; /* raised card */
+  --ink: #101c1b; /* near-black green, dark sections */
+  --ink-2: #1b2a29; /* raised element on ink */
+  --ink-3: #243634;
+
+  /* ---- Text ------------------------------------------------------------- */
+  --text: #1c2b2a;
+  --text-strong: #0d1615;
+  --muted: #5c6b69;
+  --muted-soft: #86918f;
+
+  /* ---- Lines ------------------------------------------------------------ */
+  --line: rgba(16, 28, 27, 0.12);
+  --line-strong: rgba(16, 28, 27, 0.22);
+  --line-inverse: rgba(246, 242, 233, 0.16);
+
+  /* ---- Brand ------------------------------------------------------------
+     Accent is reserved for primary CTAs, active state and 2–3 emphasis
+     moments per page. Gold is structural only (hairlines, seals, numerals). */
+  --accent: #7b2233;
+  --accent-hover: #5e1826;
+  --accent-soft: rgba(123, 34, 51, 0.08);
+  --gold: #b08d57;
+  --gold-soft: #d8c4a0;
+  --gold-line: rgba(176, 141, 87, 0.4);
+
+  /* ---- Typography -------------------------------------------------------
+     No letter-spacing anywhere: Persian is cursive and tracking splits the
+     joined letterforms. Hierarchy comes from weight and colour instead. */
+  --font-body: 'Vazirmatn', 'Segoe UI', Tahoma, system-ui, sans-serif;
+  --font-display: 'Vazirmatn', 'Segoe UI', Tahoma, system-ui, sans-serif;
+  --font-editorial: 'Noto Naskh Arabic', 'Vazirmatn', Tahoma, serif;
+
+  --fs-body: 1.0625rem;
+  --lh-body: 1.9;
+  --fs-sm: 0.9375rem;
+  --fs-xs: 0.8125rem;
+  --fs-eyebrow: 0.8125rem;
+
+  --fs-h1: clamp(2.6rem, 6vw, 4.6rem);
+  --fs-h2: clamp(1.9rem, 3.6vw, 3rem);
+  --fs-h3: clamp(1.3rem, 2vw, 1.625rem);
+  --fs-h4: 1.125rem;
+  --fs-display: clamp(3rem, 8vw, 6rem);
+
+  /* ---- Radii ------------------------------------------------------------ */
+  --radius-xs: 2px;
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-arch: 999px;
+
+  /* ---- Elevation -------------------------------------------------------- */
+  --shadow-1: 0 1px 2px rgba(16, 28, 27, 0.05);
+  --shadow-2: 0 18px 48px -24px rgba(16, 28, 27, 0.35);
+  --shadow-3: 0 32px 80px -40px rgba(16, 28, 27, 0.45);
+
+  /* ---- Metrics ---------------------------------------------------------- */
+  --container: 1200px;
+  --container-narrow: 860px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --section-y: clamp(4.5rem, 9vw, 8.5rem);
+  --section-y-tight: clamp(3rem, 6vw, 5rem);
+  --header-h: 72px;
+  --utility-h: 38px;
+
+  /* ---- Motion ----------------------------------------------------------- */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-1: 200ms;
+  --dur-2: 320ms;
+  --dur-3: 560ms;
+
+  /* ---- Stacking --------------------------------------------------------- */
+  --z-header: 100;
+  --z-drawer: 200;
+  --z-toast: 300;
+}
+
+/* Dark band: re-scopes the neutral tokens so every nested component adapts
+   without a single hard-coded override. */
+.section--ink {
+  --text: #f2ece0;
+  --text-strong: #fffdf8;
+  --muted: #a9b3af;
+  --muted-soft: #8b9793;
+  --card: rgba(255, 253, 248, 0.045);
+  --line: var(--line-inverse);
+  --line-strong: rgba(246, 242, 233, 0.28);
+  --gold: #c8a86f;
+  --gold-line: rgba(200, 168, 111, 0.45);
+
+  background: var(--ink);
+  color: var(--text);
+}
+
+/* Alternate warm band, for rhythm between ivory and ink. */
+.section--warm {
+  background: var(--paper-2);
+}

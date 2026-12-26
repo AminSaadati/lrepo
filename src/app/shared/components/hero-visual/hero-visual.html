@@ -1,0 +1,52 @@
+<div class="visual">
+  <div class="visual__glow" aria-hidden="true"></div>
+
+  <div class="visual__tilt">
+    <button
+      type="button"
+      class="visual__frame arch"
+      [attr.aria-expanded]="captionOpen()"
+      aria-label="توضیح مجسمه عدالت"
+      (click)="toggleCaption()"
+    >
+      <span class="visual__layer visual__layer--rings" aria-hidden="true">
+        <svg viewBox="0 0 400 500" fill="none" preserveAspectRatio="xMidYMid slice">
+          <circle cx="200" cy="210" r="152" stroke="var(--gold-soft)" stroke-opacity="0.26" />
+          <circle cx="200" cy="210" r="112" stroke="var(--gold-soft)" stroke-opacity="0.18" />
+          <circle cx="200" cy="210" r="74" stroke="var(--gold-soft)" stroke-opacity="0.13" />
+          <circle cx="200" cy="121" r="4" fill="var(--gold)" fill-opacity="0.8" />
+          <circle cx="62" cy="352" r="3" fill="var(--gold)" fill-opacity="0.6" />
+          <circle cx="346" cy="168" r="3" fill="var(--gold)" fill-opacity="0.6" />
+        </svg>
+      </span>
+
+      <span class="visual__layer visual__layer--statue">
+        <img
+          src="images/hero-justice.svg"
+          alt="مجسمه عدالت"
+          width="400"
+          height="500"
+          decoding="async"
+          fetchpriority="high"
+        />
+      </span>
+
+      <span class="visual__spotlight" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <div class="seal" aria-hidden="true">
+    <span class="seal__ring"></span>
+    <span class="seal__icon"><app-icon name="scale" [size]="24" /></span>
+  </div>
+
+  <aside class="visual__card">
+    <p class="visual__card-label">پرونده موفق اخیر</p>
+    <p class="visual__card-title">خلع ید ملک تجاری</p>
+    <p class="visual__card-meta">رأی قطعی — دادگاه تجدیدنظر</p>
+  </aside>
+
+  <p class="visual__caption" [class.is-visible]="captionOpen()">
+    بانوی عدالت — نماد بی‌طرفی و سنجش
+  </p>
+</div>

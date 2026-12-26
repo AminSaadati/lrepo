@@ -1,0 +1,14 @@
+<a class="insight" [routerLink]="['/insights', insight().slug]">
+  <span class="insight__meta">
+    <span class="pill">{{ insight().category }}</span>
+    <span class="insight__date">{{ date() }}</span>
+  </span>
+
+  <h3 class="insight__title">{{ insight().title }}</h3>
+  <p class="insight__excerpt">{{ insight().excerpt }}</p>
+
+  <span class="insight__foot">
+    <span class="insight__reading">{{ reading() }} دقیقه مطالعه</span>
+    <app-icon name="arrow" [size]="16" />
+  </span>
+</a>

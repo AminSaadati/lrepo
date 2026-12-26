@@ -1,0 +1,11 @@
+<a class="attorney" [routerLink]="['/team', attorney().slug]">
+  <span [class]="'attorney__portrait monogram monogram--' + attorney().portraitTone">
+    {{ attorney().initials }}
+  </span>
+
+  <span class="attorney__body">
+    <span class="attorney__name">{{ attorney().fullName }}</span>
+    <span class="attorney__role">{{ attorney().role }}</span>
+    <span class="attorney__meta">پروانه {{ attorney().barNumber }} — {{ years() }} سال تجربه</span>
+  </span>
+</a>

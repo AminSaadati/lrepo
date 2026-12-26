@@ -1,0 +1,216 @@
+<!-- ===== Hero ============================================================ -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="pattern-grid" aria-hidden="true"></div>
+
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <p class="eyebrow">دفتر حقوقی پارس و همکاران — تهران</p>
+
+      <h1 class="hero__title" id="hero-title">
+        برای تصمیم‌های دشوار، یک <span class="mark">مسیر روشن</span> حقوقی
+      </h1>
+
+      <p class="lead hero__lead">
+        از سال {{ firm.foundedYear }} در کنار کسب‌وکارها، مالکان و خانواده‌ها؛ با ارزیابی
+        صادقانه پرونده، نقشه راه مکتوب و گزارش پیشرفت در هر مرحله.
+      </p>
+
+      <div class="hero__actions">
+        <a class="btn btn--primary btn--lg" routerLink="/contact">
+          رزرو مشاوره تخصصی
+          <app-icon name="arrow" [size]="17" />
+        </a>
+        <a class="btn btn--ghost btn--lg" routerLink="/practices">حوزه‌های فعالیت</a>
+      </div>
+
+      <ul class="hero__facts">
+        @for (fact of heroFacts; track fact.label) {
+          <li class="hero__fact">
+            <span class="hero__fact-value">{{ fact.value }}</span>
+            <span class="hero__fact-label">{{ fact.label }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <app-hero-visual />
+  </div>
+</section>
+
+<!-- ===== Credentials strip ============================================== -->
+<section class="creds" aria-label="اعتبارنامه‌ها و عضویت‌ها">
+  <div class="container creds__inner">
+    @for (credential of firm.credentials; track credential.title) {
+      <div class="creds__item">
+        <span class="creds__title">{{ credential.title }}</span>
+        <span class="creds__detail">{{ credential.detail }}</span>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- ===== Practices ====================================================== -->
+<section class="section" appReveal>
+  <div class="container">
+    <app-section-heading
+      eyebrow="حوزه‌های فعالیت"
+      title="شش حوزه‌ای که در آن‌ها تخصص داریم"
+      lead="هر حوزه صفحه مستقل خود را دارد: دامنه خدمات، مسیر کار، پرسش‌های متداول و وکیل مسئول."
+      linkLabel="همه حوزه‌ها"
+      linkPath="/practices"
+    />
+
+    <div class="grid grid--3 grid--gap-lg">
+      @for (practice of practices; track practice.slug; let i = $index) {
+        <app-practice-card appReveal [appRevealDelay]="i * 60" [practice]="practice" />
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ===== Principles + stats ============================================= -->
+<section class="section section--ink principles" appReveal aria-labelledby="principles-title">
+  <div class="container">
+    <div class="split split--start principles__split">
+      <div class="principles__intro">
+        <p class="eyebrow">روش کار ما</p>
+        <h2 class="principles__title" id="principles-title">پرونده خوب، از پیش از دادگاه شروع می‌شود</h2>
+        <p class="lead">
+          بیشتر هزینه‌های حقوقی از تصمیم‌های عجولانه می‌آید. کار ما این است که پیش از هر اقدام،
+          تصویر روشنی از گزینه‌ها، ریسک‌ها و هزینه واقعی بسازیم.
+        </p>
+        <a class="link-arrow" routerLink="/about">
+          درباره دفتر
+          <app-icon name="arrow" [size]="16" />
+        </a>
+      </div>
+
+      <ul class="principles__list">
+        @for (principle of principles; track principle.title) {
+          <li class="principle">
+            <span class="principle__mark" aria-hidden="true">
+              <app-icon name="check" [size]="14" />
+            </span>
+            <div>
+              <p class="principle__title">{{ principle.title }}</p>
+              <p class="principle__text">{{ principle.text }}</p>
+            </div>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="stats">
+      @for (stat of firm.stats; track stat.label) {
+        <app-stat-block [stat]="stat" />
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ===== Process ======================================================== -->
+<section class="section" appReveal>
+  <div class="container">
+    <app-section-heading
+      eyebrow="مسیر همکاری"
+      title="از اولین تماس تا بستن پرونده"
+      lead="چهار مرحله روشن؛ در هر مرحله می‌دانید کجای مسیر هستید و قدم بعدی چیست."
+    />
+
+    <ol class="process">
+      @for (step of steps; track step.order; let i = $index) {
+        <li class="process__item" appReveal [appRevealDelay]="i * 80">
+          <span class="numeral">{{ step.order }}</span>
+          <h3 class="process__title">{{ step.title }}</h3>
+          <p class="process__text">{{ step.text }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<!-- ===== Team =========================================================== -->
+<section class="section band" appReveal>
+  <div class="container">
+    <app-section-heading
+      eyebrow="وکلای دفتر"
+      title="کسانی که پرونده شما را پیش می‌برند"
+      lead="هر پرونده یک وکیل مسئول دارد و شما همیشه می‌دانید با چه کسی صحبت می‌کنید."
+      linkLabel="همه وکلا"
+      linkPath="/team"
+    />
+
+    <div class="grid grid--4 grid--gap-lg">
+      @for (attorney of attorneys; track attorney.slug; let i = $index) {
+        <app-attorney-card appReveal [appRevealDelay]="i * 60" [attorney]="attorney" />
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ===== Testimonials =================================================== -->
+<section class="section" appReveal>
+  <div class="container">
+    <app-section-heading
+      eyebrow="تجربه موکلان"
+      title="آنچه پس از بستن پرونده گفته شد"
+      lead="نتیجه هر پرونده متفاوت است؛ آنچه مشترک است، روشن بودن مسیر برای موکل است."
+    />
+
+    <div class="grid grid--3 grid--gap-lg">
+      @for (testimonial of testimonials; track testimonial.author; let i = $index) {
+        <figure class="quote" appReveal [appRevealDelay]="i * 70">
+          <span class="quote__icon" aria-hidden="true">
+            <app-icon name="quote" [size]="26" />
+          </span>
+          <blockquote class="quote__text">{{ testimonial.quote }}</blockquote>
+          <figcaption class="quote__author">
+            <span class="quote__name">{{ testimonial.author }}</span>
+            <span class="quote__role">{{ testimonial.role }}</span>
+            <span class="pill">{{ testimonial.matterType }}</span>
+          </figcaption>
+        </figure>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ===== Insights ======================================================= -->
+<section class="section section--tight" appReveal>
+  <div class="container">
+    <app-section-heading
+      eyebrow="مقالات حقوقی"
+      title="پیش از امضا، یک بار بخوانید"
+      lead="یادداشت‌های کوتاه و کاربردی از پرونده‌هایی که هر هفته می‌بینیم."
+      linkLabel="همه مقالات"
+      linkPath="/insights"
+    />
+
+    <div class="grid grid--3 grid--gap-lg">
+      @for (insight of insights; track insight.slug; let i = $index) {
+        <app-insight-card appReveal [appRevealDelay]="i * 60" [insight]="insight" />
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ============================================================ -->
+<section class="section band" appReveal aria-labelledby="faq-title">
+  <div class="container split split--start faq-block">
+    <div class="faq-block__aside">
+      <p class="eyebrow">پرسش‌های متداول</p>
+      <h2 id="faq-title">پیش از اولین جلسه</h2>
+      <p class="lead">
+        اگر پاسخ پرسش‌تان را پیدا نکردید، یک تماس کوتاه کافی است تا مسیر را روشن کنیم.
+      </p>
+      <a class="btn btn--ghost" routerLink="/contact">پرسیدن پرسش دیگر</a>
+    </div>
+
+    <app-faq-accordion [items]="faqs" />
+  </div>
+</section>
+
+<app-cta-band
+  title="پرونده‌ای دارید که باید همین هفته بررسی شود؟"
+  text="در یک جلسه کوتاه، وضعیت پرونده و گزینه‌های پیش رو را بررسی می‌کنیم؛ بدون تعهد و بدون پاسخ‌های کلی."
+/>

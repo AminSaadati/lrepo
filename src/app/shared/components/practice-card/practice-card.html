@@ -1,0 +1,16 @@
+<a class="practice" [routerLink]="['/practices', practice().slug]">
+  <span class="practice__icon">
+    <app-icon [name]="practice().icon" [size]="22" />
+  </span>
+
+  <h3 class="practice__title">{{ practice().title }}</h3>
+  <p class="practice__outcome">{{ practice().outcome }}</p>
+
+  <span class="practice__foot">
+    <span class="practice__price">{{ practice().startingPrice }}</span>
+    <span class="practice__more">
+      بیشتر بدانید
+      <app-icon name="arrow" [size]="16" />
+    </span>
+  </span>
+</a>

@@ -1,0 +1,18 @@
+<div class="heading" [class.heading--center]="align() === 'center'">
+  <div class="heading__main">
+    @if (eyebrow()) {
+      <p class="eyebrow">{{ eyebrow() }}</p>
+    }
+    <h2 class="heading__title">{{ title() }}</h2>
+    @if (lead()) {
+      <p class="lead heading__lead">{{ lead() }}</p>
+    }
+  </div>
+
+  @if (linkLabel()) {
+    <a class="link-arrow heading__link" [routerLink]="linkPath()">
+      {{ linkLabel() }}
+      <app-icon name="arrow" [size]="16" />
+    </a>
+  }
+</div>

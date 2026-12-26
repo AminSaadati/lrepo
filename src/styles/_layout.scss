@@ -1,0 +1,251 @@
+/* ==========================================================================
+   Layout — container, bands, grids, rhythm, reveal
+   Logical properties only, so RTL is correct by construction.
+   ========================================================================== */
+
+.container {
+  inline-size: 100%;
+  max-inline-size: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.container--narrow {
+  max-inline-size: var(--container-narrow);
+}
+
+.section {
+  position: relative;
+  padding-block: var(--section-y);
+}
+
+.section--tight {
+  padding-block: var(--section-y-tight);
+}
+
+.section--flush-top {
+  padding-block-start: 0;
+}
+
+.section--flush-bottom {
+  padding-block-end: 0;
+}
+
+/* Warm recessed band used between two ivory sections. */
+.band {
+  background: var(--paper-2);
+}
+
+/* ---- Grids -------------------------------------------------------------- */
+
+.grid {
+  display: grid;
+  gap: clamp(1rem, 2vw, 1.75rem);
+}
+
+.grid--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.grid--gap-lg {
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+}
+
+/* Asymmetric editorial split: content wide, visual narrow. */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(1.75rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.split--wide {
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+}
+
+.split--even {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.split--start {
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .grid--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .split,
+  .split--wide,
+  .split--even {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .grid--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .grid--2,
+  .grid--3,
+  .grid--4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---- Stacking / clustering --------------------------------------------- */
+
+.stack > * + * {
+  margin-block-start: 1rem;
+}
+
+.stack--sm > * + * {
+  margin-block-start: 0.5rem;
+}
+
+.stack--lg > * + * {
+  margin-block-start: 1.75rem;
+}
+
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.cluster--loose {
+  gap: 1.25rem;
+}
+
+/* ---- Rules & frames ---------------------------------------------------- */
+
+.hairline {
+  block-size: 1px;
+  inline-size: 100%;
+  background: var(--line);
+}
+
+.rule-gold {
+  inline-size: 2.5rem;
+  block-size: 1px;
+  background: var(--gold);
+  flex: none;
+}
+
+/* Hairline-bordered surface, the default editorial card frame. */
+.surface {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.surface--pad {
+  padding: clamp(1.25rem, 2.4vw, 2.25rem);
+}
+
+/* Arch crop: fully rounded top corners, subtle bottom. */
+.arch {
+  border-start-start-radius: var(--radius-arch);
+  border-start-end-radius: var(--radius-arch);
+  border-end-start-radius: var(--radius-md);
+  border-end-end-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+/* ---- Decorative textures ---------------------------------------------- */
+
+/* Fine hairline grid, masked out toward the edges. */
+.pattern-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 72px 72px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 70% 40%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse 70% 60% at 70% 40%, #000 0%, transparent 78%);
+  opacity: 0.9;
+}
+
+/* Soft warm glow behind hero visuals. */
+.glow {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.5;
+  background: radial-gradient(circle, var(--gold-soft), transparent 70%);
+}
+
+/* ---- Reveal on scroll --------------------------------------------------- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity var(--dur-3) var(--ease) var(--reveal-delay, 0ms),
+    transform var(--dur-3) var(--ease) var(--reveal-delay, 0ms);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---- Inner-page hero ----------------------------------------------------
+   Shared masthead for every non-home route: breadcrumb, page title, lead. */
+
+.page-hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(2.25rem, 4.5vw, 4rem) clamp(2rem, 4vw, 3.25rem);
+  background: var(--paper-2);
+  border-block-end: 1px solid var(--line);
+}
+
+.page-hero__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  max-inline-size: 64ch;
+}
+
+.page-hero__title {
+  text-wrap: balance;
+}
+
+.page-hero__lead {
+  margin-block-start: 0.1rem;
+}
+
+.page-hero--ink {
+  --text: #f2ece0;
+  --text-strong: #fffdf8;
+  --muted: #a9b3af;
+  --line: var(--line-inverse);
+  background: var(--ink);
+  border-block-end-color: transparent;
+}

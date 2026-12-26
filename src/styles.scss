@@ -1,0 +1,10 @@
+/* ==========================================================================
+   Global stylesheet entry point.
+   Order matters: tokens define the variables every later layer consumes.
+   ========================================================================== */
+
+@use './styles/tokens';
+@use './styles/base';
+@use './styles/typography';
+@use './styles/layout';
+@use './styles/components';

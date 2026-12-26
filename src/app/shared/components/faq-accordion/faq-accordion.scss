@@ -1,0 +1,87 @@
+:host {
+  display: block;
+}
+
+.faq {
+  border-block-start: 1px solid var(--line);
+}
+
+.faq__item {
+  border-block-end: 1px solid var(--line);
+}
+
+.faq__heading {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+.faq__question {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  inline-size: 100%;
+  padding-block: 1.15rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.7;
+  color: var(--text-strong);
+  text-align: start;
+  transition: color var(--dur-1) var(--ease);
+}
+
+.faq__question:hover {
+  color: var(--accent);
+}
+
+.faq__text {
+  flex: 1;
+}
+
+.faq__indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  margin-block-start: 0.15rem;
+  color: var(--accent);
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  transition:
+    background var(--dur-2) var(--ease),
+    border-color var(--dur-2) var(--ease),
+    color var(--dur-2) var(--ease);
+}
+
+.is-open .faq__indicator {
+  color: var(--paper);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+/* 0fr → 1fr animates height without measuring the panel. */
+.faq__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--dur-2) var(--ease);
+}
+
+.is-open .faq__panel {
+  grid-template-rows: 1fr;
+}
+
+.faq__panel-inner {
+  overflow: hidden;
+}
+
+.faq__panel-inner p {
+  padding-block-end: 1.25rem;
+  padding-inline-end: 2.75rem;
+  font-size: var(--fs-sm);
+  line-height: 1.95;
+  color: var(--muted);
+}

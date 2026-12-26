@@ -1,0 +1,53 @@
+:host {
+  display: inline-block;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--ink);
+}
+
+.logo--inverted {
+  color: var(--paper);
+}
+
+.logo__mark {
+  display: block;
+  flex: none;
+}
+
+.logo__mark svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.logo__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.logo__eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--gold);
+}
+
+.logo__name {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: inherit;
+}
+
+@media (max-width: 480px) {
+  .logo__name {
+    font-size: 0.9375rem;
+  }
+
+  .logo__eyebrow {
+    font-size: 0.625rem;
+  }
+}

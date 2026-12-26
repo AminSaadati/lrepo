@@ -1,0 +1,175 @@
+/* ==========================================================================
+   Typography — fluid editorial scale
+   Oversized confident headings, calm readable body copy (17px floor, 1.9 lh).
+   ========================================================================== */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h1,
+.h2,
+.h3,
+.h4 {
+  font-family: var(--font-display);
+  color: var(--text-strong);
+  line-height: 1.2;
+  margin: 0;
+  text-wrap: balance;
+}
+
+h1,
+.h1 {
+  font-size: var(--fs-h1);
+  font-weight: 800;
+  line-height: 1.12;
+}
+
+h2,
+.h2 {
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h3,
+.h3 {
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+h4,
+.h4 {
+  font-size: var(--fs-h4);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.lead {
+  font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
+  line-height: 1.85;
+  color: var(--muted);
+  max-inline-size: 60ch;
+}
+
+.prose {
+  max-inline-size: 68ch;
+  color: var(--text);
+}
+
+.prose > * + * {
+  margin-block-start: 1.35em;
+}
+
+.prose strong {
+  font-weight: 700;
+  color: var(--text-strong);
+}
+
+.prose a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+/* Small label above a heading, preceded by a short gold rule. */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: var(--fs-eyebrow);
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0;
+}
+
+.eyebrow::before {
+  content: '';
+  inline-size: 2rem;
+  block-size: 1px;
+  background: var(--gold);
+  flex: none;
+}
+
+.eyebrow--plain::before {
+  display: none;
+}
+
+/* Pull quote in the editorial serif — the only place the Naskh face appears
+   besides the wordmark, which keeps it feeling deliberate. */
+.pull-quote,
+.editorial {
+  font-family: var(--font-editorial);
+  font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+  line-height: 1.75;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+.pull-quote {
+  padding-inline-start: 1.5rem;
+  border-inline-start: 2px solid var(--gold);
+}
+
+/* Oversized decorative numeral used by the process steps. */
+.numeral {
+  font-family: var(--font-body);
+  font-size: clamp(2.25rem, 4vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+
+.text-muted {
+  color: var(--muted);
+}
+
+.text-accent {
+  color: var(--accent);
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+/* Emphasis inside a heading: a burgundy word with a hand-drawn underline. */
+.mark {
+  position: relative;
+  white-space: nowrap;
+  color: var(--accent);
+}
+
+.mark::after {
+  content: '';
+  position: absolute;
+  inset-block-end: 0.06em;
+  inset-inline: 0;
+  block-size: 2px;
+  background: var(--gold);
+  border-radius: 2px;
+  transform-origin: right center;
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mark::after {
+    animation: lf-underline 700ms var(--ease) both;
+  }
+}
+
+@keyframes lf-underline {
+  from {
+    transform: scaleX(0);
+  }
+}
